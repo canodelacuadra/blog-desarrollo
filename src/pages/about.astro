@@ -1,29 +1,74 @@
 ---
-import AboutHeroImage from '../assets/blog-placeholder-about.jpg';
+import { Image } from 'astro:assets';
+import JoseCano from '../assets/jose-cano.jpg';
 import Layout from '../layouts/BlogPost.astro';
 ---
 
 <Layout
 	title="Sobre mí"
-	description="Un pequeño espacio para hablar de desarrollo web, Astro y GitHub Pages."
-	pubDate={new Date('November 18 2026')}
-	heroImage={AboutHeroImage}
+	description="José Antonio Cano de la Cuadra, desarrollador web y formador. Un blog de desarrollo que complementa mi portfolio."
+	pubDate={new Date('December 02 2026')}
+	heroImage={JoseCano}
 	schema="person"
+	hideHero
 >
+	<Image
+		class="avatar"
+		src={JoseCano}
+		width={120}
+		height={120}
+		alt="Foto de José Antonio Cano de la Cuadra"
+	/>
 	<p>
-		Soy un desarrollador web que aprende construyendo. Este blog nació para dejar por escrito lo que
-		voy descubriendo sobre HTML, CSS, JavaScript y las herramientas que uso día a día.
+		Soy <strong>José Antonio Cano de la Cuadra</strong>, desarrollador web y formador para el
+		empleo. Diseño webs accesibles y rápidas, y enseño a hacerlas. Más de diez años formando en
+		desarrollo web y freelance desde 2007.
 	</p>
 
 	<p>
-		Me interesa especialmente la web sencilla: sitios rápidos, accesibles y fáciles de mantener. Por
-		eso elegí Astro para montar este espacio y GitHub Pages para publicarlo sin servidores que
-		gestionar.
+		Llevo desde 2007 desarrollando webs para clientes y desde 2013 formando a otras personas en
+		desarrollo web. He impartido certificados de profesionalidad (IFCD0210), DAW y cursos MERN en
+		centros como Patrimonio Nacional, Grupo Aspasia-Adalid o Grupo CDM.
 	</p>
 
 	<p>
-		Aquí encontrarás artículos prácticos, explicaciones paso a paso y algún que otro experimento. Si
-		algo que escribo te resulta útil o detectas un error, me alegrará que me lo hagas saber a través
-		de GitHub.
+		Trabajo sobre todo con HTML, CSS y JavaScript, y me muevo con soltura en PHP, SQL, React,
+		Node.js y Astro. Me gusta entender lo que pasa por debajo: webs ligeras, accesibles y sin
+		dependencias innecesarias. Vengo del mundo audiovisual y del diseño gráfico, y eso se nota:
+		cuido la tipografía, el ritmo y los detalles.
 	</p>
+
+	<p>
+		<strong>Este blog es un complemento a mi portfolio</strong>, no lo sustituye. Aquí escribo
+		sobre desarrollo web: artículos prácticos, explicaciones paso a paso y lo que voy aprendiendo.
+		Para ver mis proyectos y mi trayectoria completa, visita
+		<a href="https://canodelacuadra.github.io/">canodelacuadra.github.io</a>.
+	</p>
+
+	<ul>
+		<li>Portfolio: <a href="https://canodelacuadra.github.io/">canodelacuadra.github.io</a></li>
+		<li>CV: <a href="https://canodelacuadra.github.io/curriculum/">canodelacuadra.github.io/curriculum</a></li>
+		<li>GitHub: <a href="https://github.com/canodelacuadra">@canodelacuadra</a></li>
+		<li>LinkedIn: <a href="https://www.linkedin.com/in/canodelacuadra">canodelacuadra</a></li>
+		<li>Contacto: <a href="mailto:canodelacuadra@gmail.com">canodelacuadra@gmail.com</a></li>
+	</ul>
+
+	<p>
+		Este sitio está hecho con <a href="https://astro.build/">Astro</a> y se publica en GitHub Pages.
+		El contenido vive en <code>src/content/blog/</code> y se escribe en Markdown o MDX.
+	</p>
+
+	<style>
+		.avatar {
+			float: left;
+			width: 120px;
+			height: 120px;
+			margin: 0 1rem 0.5rem 0;
+			border-radius: 50%;
+			object-fit: cover;
+			aspect-ratio: 1;
+			border: 1px solid var(--accent-soft);
+			box-shadow: var(--box-shadow);
+		}
+	</style>
 </Layout>

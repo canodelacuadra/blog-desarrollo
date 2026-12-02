@@ -9,7 +9,17 @@ import icon from 'astro-icon';
 export default defineConfig({
 	site: 'https://canodelacuadra.github.io',
 	base: '/blog-desarrollo',
+	// /proyectos se ha movido al portfolio externo
+	redirects: {
+		'/proyectos': 'https://canodelacuadra.github.io/',
+		'/blog': '/',
+	},
 	integrations: [mdx(), sitemap(), icon()],
+	markdown: {
+		shikiConfig: {
+			theme: 'github-dark',
+		},
+	},
 	fonts: [
 		{
 			provider: fontProviders.local(),

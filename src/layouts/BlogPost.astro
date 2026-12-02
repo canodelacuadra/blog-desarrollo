@@ -11,9 +11,10 @@ import { withBase } from '../consts';
 type Props = CollectionEntry<'blog'>['data'] & {
 	readingTime?: number;
 	schema?: 'article' | 'person';
+	hideHero?: boolean;
 };
 
-const { title, description, pubDate, updatedDate, heroImage, readingTime, schema } = Astro.props;
+const { title, description, pubDate, updatedDate, heroImage, readingTime, schema, hideHero } = Astro.props;
 ---
 
 <!doctype html>
@@ -97,9 +98,11 @@ const { title, description, pubDate, updatedDate, heroImage, readingTime, schema
 		<Header />
 		<main>
 			<article>
-				<div class="hero-image">
-					{heroImage && <Image width={1020} height={510} src={heroImage} alt={description} />}
-				</div>
+				{!hideHero && (
+					<div class="hero-image">
+						{heroImage && <Image width={1020} height={510} src={heroImage} alt={description} />}
+					</div>
+				)}
 				<div class="prose">
 					<div class="title">
 						<div class="post-meta">

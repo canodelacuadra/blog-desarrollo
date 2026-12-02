@@ -1,8 +1,8 @@
 // Place any global data in this file.
 // You can import this data from anywhere in your site by using the `import` keyword.
 
-export const SITE_TITLE = 'Pagina de canodelacuadra';
-export const SITE_DESCRIPTION = 'Push from Sanse';
+export const SITE_TITLE = 'Blog canodelacuadra';
+export const SITE_DESCRIPTION = 'Push, push from Toledo';
 export const SITE_REPO = 'https://github.com/canodelacuadra/blog-desarrollo';
 
 export const AUTHOR_NAME = 'canodelacuadra';

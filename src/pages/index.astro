@@ -1,89 +1,272 @@
 ---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import heroImage from '../assets/viarami-code-5289831.jpg';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import Icon from '../components/Icon.astro';
-import ProjectCarousel from '../components/ProjectCarousel.astro';
 import { SITE_DESCRIPTION, SITE_TITLE, withBase } from '../consts';
-import { projects } from '../data/projects';
+
+const posts = (await getCollection('blog')).sort(
+	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+
+const postCount = posts.length;
+const dateFormatter = new Intl.DateTimeFormat('es-ES', {
+	day: '2-digit',
+	month: 'short',
+	year: 'numeric',
+});
 ---
 
 <!doctype html>
 <html lang="es">
 	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+		<BaseHead
+			title={SITE_TITLE}
+			description={SITE_DESCRIPTION}
+			schema="blog"
+			posts={posts.map((post) => ({
+				title: post.data.title,
+				url: new URL(withBase(`/blog/${post.id}/`), Astro.site).href,
+				image: post.data.heroImage,
+				pubDate: post.data.pubDate,
+			}))}
+		/>
 		<style>
 			main {
-				width: 100%;
-				max-width: 100%;
-				padding: 0;
+				width: 860px;
 			}
-			.intro-content {
-				width: 720px;
-				max-width: calc(100% - 2em);
-				margin: 0 auto;
-				padding: 3em 1em 2em;
-			}
-			.starter-links {
+			.hero {
+				position: relative;
 				display: grid;
-				gap: 0.6rem;
-				margin: 1.5rem 0 2rem;
-				padding: 0;
-				list-style: none;
+				align-items: end;
+				min-height: 18rem;
+				margin: 0 0 2.5rem;
+				border-radius: 12px;
+				overflow: hidden;
+				isolation: isolate;
 			}
-			.starter-links a {
+			.hero-image {
+				position: absolute;
+				inset: 0;
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+				z-index: -2;
+			}
+			.hero-overlay {
+				position: absolute;
+				inset: 0;
+				background: linear-gradient(to top, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.25) 55%, rgba(0, 0, 0, 0.1));
+				z-index: -1;
+			}
+			.hero-content {
+				padding: 2rem 1.5rem 1.75rem;
+				color: #fff;
+			}
+			.hero-content .eyebrow {
+				color: rgba(255, 255, 255, 0.85);
+			}
+			.hero-title,
+			.hero-content h1 {
+				margin: 0 0 0.4rem;
+				color: #fff;
+				font-size: 2.25rem;
+				line-height: 1.15;
+			}
+			.hero-tagline {
+				margin: 0;
+				color: rgba(255, 255, 255, 0.9);
+				max-width: 34rem;
+			}
+			@media (max-width: 720px) {
+				.hero {
+					min-height: 14rem;
+				}
+				.hero-content h1 {
+					font-size: 1.6rem;
+				}
+			}
+			.page-head {
+				display: flex;
+				align-items: flex-end;
+				justify-content: space-between;
+				gap: 1rem;
+				margin-bottom: 2.5rem;
+				padding-bottom: 1.5rem;
+				border-bottom: 1px solid rgb(var(--gray-light));
+			}
+			.eyebrow {
 				display: inline-flex;
 				align-items: center;
-				gap: 0.6rem;
-				width: 100%;
-				padding: 0.65rem 0.95rem;
-				border: 1px solid rgb(var(--gray-light));
-				border-radius: 10px;
-				color: rgb(var(--gray-dark));
+				gap: 0.4rem;
+				margin: 0 0 0.5rem;
+				color: var(--accent-ink);
+				font-size: 0.75rem;
+				font-weight: 700;
+				letter-spacing: 0.12em;
+				text-transform: uppercase;
+			}
+			h1 {
+				margin: 0 0 0.5rem;
+			}
+			.intro {
+				max-width: 34rem;
+				margin: 0;
+				color: rgb(var(--gray));
+				font-size: 0.95rem;
+			}
+			.count {
+				margin: 0;
+				color: rgb(var(--gray));
+				font-size: 0.85rem;
+				white-space: nowrap;
+			}
+			.post-list {
+				margin: 0;
+				padding: 0;
+				list-style: none;
+				border-top: 1px solid rgb(var(--gray-light));
+			}
+			.post-list li {
+				border-bottom: 1px solid rgb(var(--gray-light));
+			}
+			.post-link {
+				display: grid;
+				grid-template-columns: 7.5rem 1fr auto;
+				align-items: start;
+				gap: 1.5rem;
+				padding: 1.4rem 1rem;
+				border-radius: 8px;
+				color: inherit;
 				text-decoration: none;
 				transition:
 					background-color 0.2s ease,
-					border-color 0.2s ease,
-					color 0.2s ease;
+					transform 0.2s ease;
 			}
-			.starter-links a:hover {
-				border-color: var(--accent);
+			.post-link:hover {
 				background-color: var(--accent-soft);
-				color: var(--accent);
+			}
+			.post-date {
+				padding-top: 0.3rem;
+				color: rgb(var(--gray));
+				font-size: 0.8rem;
+				font-weight: 600;
+				letter-spacing: 0.04em;
+				line-height: 1.3;
+				text-transform: uppercase;
+			}
+			.post-title {
+				margin: 0 0 0.35rem;
+				color: rgb(var(--black));
+				font-size: 1.35rem;
+				line-height: 1.3;
+				transition: color 0.2s ease;
+			}
+			.post-link:hover .post-title {
+				color: var(--accent-ink);
+			}
+			.post-description {
+				margin: 0;
+				color: rgb(var(--gray));
+				font-size: 0.9rem;
+				line-height: 1.5;
+			}
+			.post-arrow {
+				display: flex;
+				align-items: center;
+				align-self: center;
+				color: rgb(var(--gray));
+				transition:
+					color 0.2s ease,
+					transform 0.2s ease;
+			}
+			.post-link:hover .post-arrow {
+				color: var(--accent-ink);
+				transform: translateX(4px);
+			}
+			.empty {
+				color: rgb(var(--gray));
+			}
+			@media (max-width: 720px) {
+				.page-head {
+					align-items: flex-start;
+					flex-direction: column;
+				}
+				.post-link {
+					grid-template-columns: 1fr auto;
+					gap: 0.35rem 1rem;
+					padding: 1.1rem 0.5rem;
+				}
+				.post-date {
+					grid-column: 1 / -1;
+					padding-top: 0;
+				}
+				.post-title {
+					font-size: 1.2rem;
+				}
 			}
 		</style>
 	</head>
 	<body>
 		<Header />
 		<main>
-			<ProjectCarousel projects={projects} />
+			<section class="hero" aria-labelledby="hero-title">
+				<Image
+					src={heroImage}
+					alt=""
+					widths={[720, 1080, 1440, 1920]}
+					sizes="100vw"
+					loading="eager"
+					fetchpriority="high"
+					class="hero-image"
+				/>
+				<div class="hero-overlay"></div>
+				<div class="hero-content">
+					<p class="eyebrow"><Icon name="lucide:newspaper" size={16} /> Bitácora</p>
+					<h1 id="hero-title">{SITE_TITLE}</h1>
+					<p class="hero-tagline">{SITE_DESCRIPTION}</p>
+				</div>
+			</section>
 
-			<div class="intro-content">
-				<h2>Hola, bienvenido a mi blog</h2>
-				<p>
-					Aquí escribo sobre desarrollo web: Astro, HTML, CSS, JavaScript y todo lo que aprendo por el
-					camino. El objetivo es sencillo: explicar las cosas como me habría gustado que me las
-					explicaran a mí.
+			<header class="page-head">
+				<div>
+					<p class="intro">
+						Artículos prácticos sobre desarrollo web: Astro, HTML, CSS, JavaScript y las herramientas
+						que uso a diario.
+					</p>
+				</div>
+				<p class="count">
+					{postCount} {postCount === 1 ? 'artículo' : 'artículos'}
 				</p>
-				<p>
-					Este sitio está hecho con <a href="https://astro.build/">Astro</a> y se publica en GitHub
-					Pages mediante GitHub Actions. El contenido vive en <code>src/content/blog/</code> y se
-					escribe en Markdown o MDX.
-				</p>
-				<p>Si acabas de llegar, quizá te interese empezar por aquí:</p>
-				<ul class="starter-links">
-					<li><a href={withBase('/proyectos')}><Icon name="lucide:briefcase" size={18} /> Ver todos los proyectos</a></li>
-					<li><a href={withBase('/blog')}><Icon name="lucide:book-open" size={18} /> Leer todos los artículos</a></li>
-					<li><a href={withBase('/about')}><Icon name="lucide:user-round" size={18} /> Saber un poco más sobre mí</a></li>
-					<li><a href={withBase('/rss.xml')}><Icon name="lucide:rss" size={18} /> Suscribirme por RSS</a></li>
+			</header>
+
+			{posts.length > 0 ? (
+				<ul class="post-list">
+					{posts.map((post) => (
+						<li>
+							<a class="post-link" href={withBase(`/blog/${post.id}/`)}>
+								<time class="post-date" datetime={post.data.pubDate.toISOString()}>
+									{dateFormatter.format(post.data.pubDate).replace('.', '')}
+								</time>
+								<div>
+									<h2 class="post-title">{post.data.title}</h2>
+									<p class="post-description">{post.data.description}</p>
+								</div>
+								<span class="post-arrow">
+									<Icon name="lucide:arrow-right" size={20} />
+								</span>
+							</a>
+						</li>
+					))}
 				</ul>
-				<p>
-					Puedes editar esta página en <code>src/pages/index.astro</code> y personalizar el aspecto
-					del blog desde <code>src/styles/global.css</code>. Si tienes cualquier duda, la
-					documentación de Astro está en <a href="https://docs.astro.build/">docs.astro.build</a>.
-				</p>
-			</div>
+			) : (
+				<p class="empty">Todavía no hay artículos publicados.</p>
+			)}
 		</main>
 		<Footer />
 	</body>
 </html>
+

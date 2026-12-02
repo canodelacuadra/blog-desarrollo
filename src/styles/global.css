@@ -1,3 +1,6 @@
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/700.css';
+
 /*
   The CSS in this style tag is based off of Bear Blog's default CSS.
   https://github.com/HermanMartinus/bearblog/blob/297026a877bc2ab2b3bdfbd6b9f7961c350917dd/templates/styles/blog/default.css
@@ -11,30 +14,46 @@
 }
 
 :root {
-	--accent: #2337ff;
-	--accent-dark: #000d8a;
-	--accent-soft: rgba(35, 55, 255, 0.08);
-	--black: 15, 18, 25;
-	--gray: 96, 115, 159;
-	--gray-light: 229, 233, 240;
-	--gray-dark: 34, 41, 57;
-	--gray-gradient: rgba(var(--gray-light), 50%), #fff;
+	/* Dark terminal */
+	--bg: #0d1117;
+	--surface: #161b22;
+	--border: #30363d;
+	--accent: #3fb950; /* verde terminal */
+	--accent-ink: #3fb950;
+	--accent-dark: #56d364;
+	--accent-soft: rgba(63, 185, 80, 0.14);
+	--black: 240, 246, 252; /* se usa como rgb(var(--black)) para texto claro */
+	--gray: 139, 148, 158;
+	--gray-light: 48, 54, 61;
+	--gray-dark: 201, 209, 217;
+	--gray-gradient: rgba(63, 185, 80, 0.08), #0d1117;
+	--mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	--grid-color: rgba(255, 255, 255, 0.03);
 	--box-shadow:
-		0 2px 6px rgba(var(--gray), 25%), 0 8px 24px rgba(var(--gray), 33%),
-		0 16px 32px rgba(var(--gray), 33%);
+		0 2px 6px rgba(0, 0, 0, 25%), 0 8px 24px rgba(0, 0, 0, 33%),
+		0 16px 32px rgba(0, 0, 0, 33%);
 }
+/* Oscuro siempre: no seguimos prefers-color-scheme */
 body {
 	font-family: var(--font-atkinson);
 	margin: 0;
 	padding: 0;
 	text-align: left;
-	background: linear-gradient(var(--gray-gradient)) no-repeat;
-	background-size: 100% 600px;
+	background-color: var(--bg);
+	background-image:
+		linear-gradient(var(--gray-gradient)) no-repeat,
+		linear-gradient(var(--grid-color) 1px, transparent 1px),
+		linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+	background-size: 100% 600px, 28px 28px, 28px 28px;
 	word-wrap: break-word;
 	overflow-wrap: break-word;
 	color: rgb(var(--gray-dark));
 	font-size: 20px;
 	line-height: 1.7;
+}
+::selection {
+	background: var(--accent-soft);
+	color: rgb(var(--black));
 }
 main {
 	width: 720px;
@@ -51,6 +70,8 @@ h6 {
 	margin: 0 0 0.5rem 0;
 	color: rgb(var(--black));
 	line-height: 1.2;
+	font-family: var(--mono);
+	letter-spacing: -0.01em;
 }
 h1 {
 	font-size: 3.052em;
@@ -72,14 +93,14 @@ b {
 	font-weight: 700;
 }
 a {
-	color: var(--accent);
+	color: var(--accent-ink);
 }
 a:hover {
-	color: var(--accent);
+	color: var(--accent-dark);
 }
 a:focus-visible,
 button:focus-visible {
-	outline: 2px solid var(--accent);
+	outline: 2px solid var(--accent-ink);
 	outline-offset: 3px;
 	border-radius: 4px;
 }
@@ -106,13 +127,19 @@ img {
 }
 code {
 	padding: 2px 5px;
-	background-color: rgb(var(--gray-light));
-	border-radius: 2px;
+	background-color: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: 4px;
+	font-family: var(--mono);
+	font-size: 0.875em;
+	font-variant-ligatures: none;
 }
 pre {
 	padding: 1.5em;
+	border: 1px solid var(--border);
 	border-radius: 8px;
 	overflow-x: auto;
+	background-color: var(--surface);
 }
 pre > code {
 	all: unset;
@@ -165,3 +192,4 @@ hr {
 	/* added line to stop words getting smushed together (as they go onto separate lines and some screen readers do not understand line feeds as a space */
 	white-space: nowrap;
 }
+
